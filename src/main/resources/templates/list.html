@@ -14,7 +14,11 @@
             <a th:href="@{/customers/new}" class="btn btn-primary">新規登録</a>
         </div>
 
-        <table>
+        <div class="search-box">
+            <input type="text" id="customerSearchInput" placeholder="顧客名で検索..." autocomplete="off">
+        </div>
+
+        <table id="customerTable">
             <thead>
                 <tr>
                     <th>ID</th>
@@ -48,5 +52,29 @@
             <p>登録されている顧客情報がありません。</p>
         </div>
     </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var searchInput = document.getElementById('customerSearchInput');
+        var table = document.getElementById('customerTable');
+        var rows = table.querySelectorAll('tbody tr');
+
+        searchInput.addEventListener('input', function() {
+            var filter = searchInput.value.toLowerCase();
+
+            rows.forEach(function(row) {
+                var nameCell = row.querySelectorAll('td')[1];
+                if (nameCell) {
+                    var name = nameCell.textContent.toLowerCase();
+                    if (name.indexOf(filter) !== -1) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+            });
+        });
+    });
+    </script>
 </body>
 </html>
