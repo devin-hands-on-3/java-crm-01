@@ -115,12 +115,14 @@
 
 | カテゴリ | 技術 | バージョン |
 |---------|------|-----------|
+| データベース | PostgreSQL | 17 |
 | 言語 | Java | 17 |
 | フレームワーク | Spring Boot | 3.2.2 |
 | テンプレートエンジン | Thymeleaf | Spring Boot管理 |
 | ビルドツール | Maven | - |
 | マークダウン変換 | commonmark-java / marked.js | - |
 | Webサーバー | 組み込みTomcat | Spring Boot管理 |
+| ORM | Spring Data JPA | Spring Boot管理 |
 
 ### ディレクトリ構成
 
@@ -241,3 +243,4 @@ Spring Boot + Thymeleafを使用したWebアプリケーション開発の基本
 | 2026-02-17 | AccountPlanモデルおよびAccountPlanServiceの追加 | Devin |
 | 2026-02-17 | AccountPlanControllerおよび画面テンプレートの追加 | Devin |
 | 2026-02-17 | マークダウン入力プレビュー・HTMLレンダリング表示の追加 | Devin |
+| 2026-03-09 | データベースをOracleからPostgreSQL 17に移行 | Devin |
